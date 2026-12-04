@@ -1,6 +1,6 @@
 import json,os,sys,urllib.request as u
 U=os.environ.get("MAKEFUN_ENV_URL") or sys.exit("no env")
-BUD=12000;K=300;MAXD=14
+BUD=20000;K=300;MAXD=14
 ST=[[-1]*4 for _ in range(32)];JP=[[-1]*4 for _ in range(32)]
 for i in range(32):
  r=i>>2;f=(i&3)*2+(r&1)
@@ -96,7 +96,7 @@ def choose(b,s,legal):
  global N
  ms=[parse(m) for m in legal]
  if len(ms)<2:return legal[0]
- N=0;TT.clear();best=ms[0];d=1;order=ms[:]
+ N=0;best=ms[0];d=1;order=ms[:]
  try:
   while d<=MAXD:
    sc=-99999;bb=order[0]
